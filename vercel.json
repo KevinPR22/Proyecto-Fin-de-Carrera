@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "distribuciones-dyno.vercel.app"
+        }
+      ],
+      "destination": "https://dyno-inventario.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
+}
