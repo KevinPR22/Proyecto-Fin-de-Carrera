@@ -52,7 +52,6 @@ export default function InventoryApp({ profile }: { profile: UserProfile }) {
       <Sidebar activeTab={tab} tabs={allowedTabs} onTabChange={value=>{setAllDocuments(false);setActiveTab(value);}} profile={profile} />
 
       <main className="ml-20 p-4 md:ml-64 md:p-8">
-        {import.meta.env.PUBLIC_APP_ENV === 'pruebas' && <p role="status" className="mb-4 border border-amber-700 bg-amber-50 p-3 text-sm font-semibold">ENTORNO DE PRUEBAS · Los registros de esta sesión se guardan en la base de pruebas.</p>}
         <header className="mb-8">
           <h1 className="mb-1 font-serif text-3xl font-bold italic md:text-4xl">{allDocuments && tab === 'purchases' ? 'Comprobantes por verificar' : TAB_TITLES[tab]}</h1>
           <p className="text-sm opacity-60">
