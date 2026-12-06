@@ -19,6 +19,8 @@ import type { TabType, UserProfile } from '../types';
 
 const NAV: Record<TabType, { label: string; icon: React.ReactNode }> = {
   dashboard: { label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
+  purchases: { label: 'Compras', icon: <ScrollText size={20} /> },
+  sales: { label: 'Ventas', icon: <ScrollText size={20} /> },
   products: { label: 'Productos', icon: <Layers size={20} /> },
   movements: { label: 'Movimientos', icon: <ArrowLeftRight size={20} /> },
   kardex: { label: 'Kardex', icon: <ScrollText size={20} /> },

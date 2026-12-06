@@ -6,9 +6,10 @@ interface ModalProps {
   onClose: () => void;
   title: string;
   children: React.ReactNode;
+  wide?: boolean;
 }
 
-export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export default function Modal({ isOpen, onClose, title, children, wide = false }: ModalProps) {
   if (!isOpen) return null;
 
   return (
@@ -17,7 +18,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white border-2 border-[#141414] w-full max-w-lg p-8 relative my-8"
+        className={`bg-white border-2 border-[#141414] w-full ${wide ? 'max-w-3xl' : 'max-w-lg'} max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:p-8 relative my-8`}
       >
         <button
           onClick={onClose}

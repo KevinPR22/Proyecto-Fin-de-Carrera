@@ -7,3 +7,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Archivos temporales de inspección; pueden contener documentos privados.
+tmp/

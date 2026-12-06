@@ -37,5 +37,7 @@ describe('Permisos por rol (RF-08)', () => {
   it('el menú del gerente incluye Sucursales y el del encargado no', () => {
     expect(tabsForRole('GERENTE')).toContain('branches');
     expect(tabsForRole('ENCARGADO')).not.toContain('branches');
+    expect(tabsForRole('GERENTE')).not.toContain('reviews');
+    expect(tabsForRole('ENCARGADO')).not.toContain('reviews');
   });
 });

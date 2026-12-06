@@ -1,3 +1,4 @@
+import MovementDocument from './MovementDocument';
 import { useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { motion } from 'motion/react';
@@ -78,7 +79,7 @@ export default function KardexView({ profile }: { profile: UserProfile }) {
                 <td className="p-2 text-left whitespace-nowrap">{new Date(r.date).toLocaleDateString('es-PE')}</td>
                 <td className="p-2 text-left">
                   {MOVEMENT_LABELS[r.type]}
-                  {r.reference && <div className="opacity-60">{r.reference}</div>}
+                  {(r.reference || movements.find(movement => movement.id === r.movementId)?.historical) && <div className="opacity-60"><MovementDocument movement={movements.find(movement => movement.id === r.movementId)} profile={profile} /></div>}
                 </td>
                 <td className="p-2">{r.inQty || ''}</td>
                 <td className="p-2">{r.inQty ? money(r.unitCost) : ''}</td>

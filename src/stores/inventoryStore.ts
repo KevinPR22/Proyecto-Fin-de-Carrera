@@ -1,3 +1,4 @@
+import { readAllRows } from '../lib/readAllRows';
 import { atom } from 'nanostores';
 import { supabase } from '../lib/supabaseClient';
 import { calculateStock, validateMovement, type MovementInput } from '../lib/calculations';
@@ -21,7 +22,7 @@ export async function loadInventory(): Promise<void> {
     const [products, categories, movements, minimums] = await Promise.all([
       supabase.from('productos').select('*').order('codigo'),
       supabase.from('categorias').select('*').order('nombre'),
-      supabase.from('movimientos').select('*').order('creado_en'),
+      readAllRows<Record<string, unknown>>('movimientos', 'creado_en'),
       supabase.from('stock_minimo').select('*'),
     ]);
     const failed = [products, categories, movements, minimums].find(r => r.error);
@@ -132,35 +133,6 @@ export interface MovementForm extends MovementInput {
 }
 
 /** Entrada o salida simple (RF-01, RF-02) */
-export async function registerMovement(form: MovementForm): Promise<boolean> {
-  const check = validateMovement(form, getStock(form.productId, form.branchId));
-  if (!check.ok) {
-    notify(check.error, 'error');
-    return false;
-  }
-
-  const { data, error } = await supabase
-    .from('movimientos')
-    .insert({
-      id_producto: form.productId,
-      id_sucursal: form.branchId,
-      tipo: form.type,
-      cantidad: form.quantity,
-      costo_unitario: form.type === 'ENTRADA' ? form.unitCost : 0,
-      referencia: form.reference?.trim() || null,
-    })
-    .select()
-    .single();
-
-  if (error) {
-    notify(describeDbError(error), 'error');
-    return false;
-  }
-  $movements.set([...$movements.get(), mapMovement(data)]);
-  notify('Movimiento registrado');
-  return true;
-}
-
 /** Transferencia entre sucursales: dos movimientos en una sola transacción */
 export async function registerTransfer(form: MovementForm & { targetBranchId: string }): Promise<boolean> {
   const check = validateMovement(
@@ -192,7 +164,7 @@ export async function registerTransfer(form: MovementForm & { targetBranchId: st
 
 /** Recarga solo los movimientos (después de aprobar un ajuste) */
 export async function reloadMovements(): Promise<void> {
-  const { data, error } = await supabase.from('movimientos').select('*').order('creado_en');
+  const { data, error } = await readAllRows<Record<string, unknown>>('movimientos', 'creado_en');
   if (error) {
     notify(describeDbError(error), 'error');
     return;

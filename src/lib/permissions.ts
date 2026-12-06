@@ -46,7 +46,7 @@ export function canOperateBranch(profile: Pick<UserProfile, 'role' | 'branchId'>
 /** Pestañas del menú lateral según el rol (mapa de navegación de la Práctica 7) */
 export function tabsForRole(role: Role | undefined): TabType[] {
   if (!role) return [];
-  const common: TabType[] = ['dashboard', 'products', 'movements', 'kardex', 'adjustments', 'reports'];
+  const common: TabType[] = ['dashboard', 'products', 'purchases', 'sales', 'movements', 'kardex', 'adjustments', 'reports'];
   return role === 'GERENTE' ? [...common, 'branches', 'settings'] : [...common, 'settings'];
 }
 

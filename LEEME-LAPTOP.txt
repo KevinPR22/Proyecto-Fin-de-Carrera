@@ -1,0 +1,31 @@
+DYNO - VERSION LOCAL PARA LA LAPTOP
+Version candidata: 19/11/2026. Compras, ventas y comprobantes.
+
+1. Clona el repositorio o extrae TODO el ZIP en una carpeta propia.
+2. Instala Node.js 22.23.4 o superior si la laptop no lo tiene.
+3. Conecta la laptop a Internet.
+4. Copia .env.example como .env.development.local y completa la URL y clave publica del proyecto autorizado. Agrega PUBLIC_APP_ENV=pruebas. Luego abre INICIAR-DYNO.cmd; la primera vez instala dependencias.
+5. Cuando aparezca Local, abre http://localhost:3001. Si Astro muestra otro
+   puerto por estar ocupado, usa la direccion Local que indique la consola.
+6. Inicia sesion con la cuenta de PRUEBAS que ya utilizas. Las contrasenas
+   no se incluyen en este paquete. Para gerente: gerente.dyno@example.com.
+7. Deja la consola abierta durante la demostracion. Para detener: Ctrl+C.
+   La siguiente vez vuelve a abrir INICIAR-DYNO.cmd.
+
+La aplicacion corre en la laptop; los datos y adjuntos se guardan por Internet
+ en el mismo proyecto dyno-pruebas. Los cambios tambien se veran desde tu otra
+ computadora. No es una copia offline de la base de datos.
+
+Usa una base preparada con esquema y migraciones 001 a 008. No las repitas si ya estan aplicadas.
+La configuracion local no se incluye en Git. Debe apuntar a pruebas con clave publica
+ de cliente, no claves administrativas ni contrasenas. Conserva el paquete
+ para tu equipo; los accesos a datos dependen de la sesion y los permisos.
+No cambies .env.development.local por los datos de la base original.
+
+Para la demostracion: iniciar sesion, consultar stock, registrar compra con
+comprobante adjunto, registrar venta con stock disponible, consultar Kardex
+ y revisar el comprobante como gerente. Usa registros claramente de prueba.
+
+Si no abre: espera el mensaje Local; verifica que la consola siga abierta.
+Si no inicia sesion o no carga datos: revisa Internet y tu cuenta de pruebas.
+Este paquete no publica cambios en Vercel ni actualiza la base original.

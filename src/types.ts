@@ -1,5 +1,5 @@
 // Tipos compartidos del Sistema de Gestión de Inventario Multialmacén.
-// Alcance: control de almacén (sin ventas, comprobantes ni medios de pago).
+// Compras, ventas documentadas y operaciones de almacén.
 
 export type Unit = 'Cajas' | 'Yardas' | 'Unidades';
 
@@ -57,6 +57,9 @@ export interface Movement {
   userId: string;
   transferId?: string;
   adjustmentId?: string;
+  documentLineId?: string;
+  operationId?: string;
+  historical?: boolean;
   reference?: string;
 }
 
@@ -104,6 +107,8 @@ export interface StockAlert {
 export type TabType =
   | 'dashboard'
   | 'products'
+  | 'purchases'
+  | 'sales'
   | 'movements'
   | 'kardex'
   | 'adjustments'
@@ -115,4 +120,46 @@ export interface Notification {
   id: number;
   message: string;
   type: 'success' | 'error';
+}
+
+
+export type CommercialOperation = 'COMPRA' | 'VENTA';
+
+export interface CommercialDocument {
+  id: string;
+  operacion: CommercialOperation;
+  tipo: 'FACTURA' | 'BOLETA';
+  serie: string;
+  numero: string;
+  emisor_documento: string;
+  tercero_nombre: string;
+  tercero_documento: string;
+  fecha: string;
+  id_sucursal: string;
+  moneda: 'PEN';
+  archivo: string | null;
+  total_declarado?: number | null;
+  estado: 'REGISTRADO' | 'VALIDADO' | 'ANULADO';
+  creado_por: string;
+  creado_en: string;
+  motivo_anulacion?: string;
+}
+
+export interface DocumentLine {
+  id: string;
+  id_documento: string;
+  id_producto: string;
+  cantidad: number;
+  precio_unitario: number;
+}
+
+export interface DocumentReview {
+  id: string;
+  id_documento: string;
+  resultado: 'CONFORME' | 'OBSERVADO';
+  comentario: string;
+  revisado_por: string;
+  revisado_en: string;
+  cantidad_movimientos: number;
+  detalle: { id_producto: string; documentado: number; registrado: number }[];
 }

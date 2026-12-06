@@ -75,6 +75,9 @@ export function mapMovement(row: Row): Movement {
     userId: str(row.id_usuario),
     transferId: optStr(row.id_transferencia),
     adjustmentId: optStr(row.id_ajuste),
+    documentLineId: optStr(row.id_documento_linea),
+    operationId: optStr(row.id_operacion),
+    historical: row.historico === true,
     reference: optStr(row.referencia),
   };
 }

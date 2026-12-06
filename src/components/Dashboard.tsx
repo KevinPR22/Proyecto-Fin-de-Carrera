@@ -7,11 +7,16 @@ import { $pendingAdjustments } from '../stores/adjustmentStore';
 import { $settings, formatMoney } from '../stores/settingsStore';
 import { calculateStock, getStockAlerts, inventoryValue } from '../lib/calculations';
 import type { UserProfile } from '../types';
+import { $documents, $documentLines, $documentReviews } from '../stores/documentStore';
+import { getReviewState } from '../lib/documentReview';
 import StatCard from './ui/StatCard';
 
 // Resumen de almacenes: stock y valor por sucursal, alertas de stock mínimo
 // y ajustes pendientes. No muestra indicadores de venta (fuera del alcance).
-export default function Dashboard({ profile }: { profile: UserProfile }) {
+export default function Dashboard({ profile, onDocuments }: { profile: UserProfile; onDocuments: () => void }) {
+  const documents = useStore($documents);
+  const documentLines = useStore($documentLines);
+  const reviews = useStore($documentReviews);
   const products = useStore($products);
   const movements = useStore($movements);
   const minimums = useStore($minStocks);
@@ -39,6 +44,7 @@ export default function Dashboard({ profile }: { profile: UserProfile }) {
       exit={{ opacity: 0, y: -20 }}
       className="flex flex-col gap-6"
     >
+      {profile.role === 'GERENTE' && <button onClick={onDocuments} className="border border-black bg-white p-4 text-left font-semibold">Comprobantes por verificar ({documents.filter(d=>d.estado!=='ANULADO' && getReviewState(d.id,movements.filter(m=>documentLines.some(l=>l.id_documento===d.id && l.id===m.documentLineId)).length,reviews)!=='reviewed').length}) · Abrir compras y ventas</button>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Valor del inventario"
